@@ -17,7 +17,7 @@ function HeadlineBorder({ isRightAligned=true, size="medium", headlineText, chil
           <h1 className={`font-dm-serif ${size === 'medium' ? 'w-[670px]' : size === 'large' ? 'w-[800px]' : 'w-[600px]'} ${isRightAligned ? 'text-right' : 'text-left'} text-white text-[64px] leading-tight`}>
             {headlineText}
           </h1>
-          <p className={`${size === 'medium' ? 'w-[260px]' : size === 'large' ? 'w-[350px]' : 'w-[220px]'} ${isRightAligned ? 'text-right' : 'text-left'} text-muted text-[12px]`}>
+          <p className={`font-dm-sans ${size === 'medium' ? 'w-[350px]' : size === 'large' ? 'w-[500px]' : 'w-[250px]'} ${isRightAligned ? 'text-right' : 'text-left'} text-muted`}>
             {children}
           </p>
         </div>

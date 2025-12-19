@@ -14,7 +14,7 @@ function Card({ url, alt, title, children }: CardProps) {
         <div className="absolute inset-0 bg-black/40"></div>
       </div>
       <h2 className="font-dm-serif text-primary text-[36px] text-center">{title}</h2>
-      <p className="text-muted">{children}</p>
+      <p className="font-dm-serif text-muted">{children}</p>
     </div>
     
   )

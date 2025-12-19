@@ -25,7 +25,7 @@ function HomePage() {
         <HeadlineBorder headlineText="Your Legal Matters Serve Serious Attention">
           Trusted legal counsel dedicated to protecting your rights and interests.
         </HeadlineBorder>
-        <p className="text-muted absolute bottom-4 left-4">Disclaimer: This website is a fictional project created for portfolio and educational purposes only.<br/>It does not represent a real law firm and does not provide legal services.</p>
+        <p className="font-dm-sans text-muted absolute bottom-4 left-4">Disclaimer: This website is a fictional project created for portfolio and educational purposes only.<br/>It does not represent a real law firm and does not provide legal services.</p>
       </div>
 
       <div className="relative">
@@ -43,7 +43,7 @@ function HomePage() {
               <h1 className="font-dm-serif w-[750px] text-white text-[64px] leading-tight">
                 Dedicated to Delivering the Best Legal Experience
               </h1>
-              <p className="w-[550px] text-muted">
+              <p className="font-dm-sans w-[550px] text-muted">
                 We are committed to providing clear, reliable, and client-focused legal services with the highest professional standards.
               </p>
             </div>

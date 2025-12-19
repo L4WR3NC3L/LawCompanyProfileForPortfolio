@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @theme {
   --font-dm-serif: "DM Serif Display", serif;
+  --font-yamatramanav: "Yantramanav", sans-serif;
+  --font-dm-sans: "DM Sans", sans-serif;
   --color-primary: #423A1F;
   --color-accent: #C09352;
   --color-muted: #BABABA;

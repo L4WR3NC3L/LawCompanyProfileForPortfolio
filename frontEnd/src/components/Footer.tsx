@@ -10,7 +10,7 @@ function Footer({ isLightMode=true }: FooterProps) {
       <div className='grid grid-cols-2 gap-36 items-start mb-8'>
         <div>
           <h1 className={`font-dm-serif ${isLightMode ? 'text-black' : 'text-white'} text-[32px] mb-4`}>Office Opening Hours</h1>
-          <dl className={`text-[16px] grid grid-cols-2 gap-x-6 gap-y-2 ${isLightMode ? 'text-black' : 'text-muted'}`}>
+          <dl className={`font-dm-sans text-[16px] grid grid-cols-2 gap-x-6 gap-y-2 ${isLightMode ? 'text-black' : 'text-muted'}`}>
             <dt>Monday</dt><dd>08.00 AM – 05.00 PM</dd>
             <dt>Tuesday</dt><dd>08.00 AM – 05.00 PM</dd>
             <dt>Wednesday</dt><dd>08.00 AM – 05.00 PM</dd>
@@ -21,8 +21,8 @@ function Footer({ isLightMode=true }: FooterProps) {
           </dl>
         </div>
         <div>
-          <h1 className={`font-dm-serif ${isLightMode ? 'text-black' : 'text-white'} text-[32px]`}>Address</h1>
-          <address className="not-italic">
+          <h1 className={`font-dm-serif ${isLightMode ? 'text-black' : 'text-white'} text-[32px] mb-4`}>Address</h1>
+          <address className="font-dm-sans not-italic">
             <h3 className="text-primary font-semibold">
               LAS VEGAS OFFICE
             </h3>
