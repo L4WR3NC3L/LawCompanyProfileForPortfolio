@@ -1,12 +1,16 @@
 import CompanyLogo from "./CompanyLogo"
 
-function Footer() {
+interface FooterProps {
+  isLightMode?: boolean;
+}
+
+function Footer({ isLightMode=true }: FooterProps) {
   return (
-    <footer className="bg-black py-12 px-32">
+    <footer className={`py-12 px-32 ${isLightMode ? 'bg-[#EFEFEF]' : 'bg-black'}`}>
       <div className='grid grid-cols-2 gap-36 items-start mb-8'>
         <div>
-          <h1 className='font-dm-serif text-white text-[32px] mb-4'>Office Opening Hours</h1>
-          <dl className="text-muted text-[16px] grid grid-cols-2 gap-x-6 gap-y-2">
+          <h1 className={`font-dm-serif ${isLightMode ? 'text-black' : 'text-white'} text-[32px] mb-4`}>Office Opening Hours</h1>
+          <dl className={`text-[16px] grid grid-cols-2 gap-x-6 gap-y-2 ${isLightMode ? 'text-black' : 'text-muted'}`}>
             <dt>Monday</dt><dd>08.00 AM – 05.00 PM</dd>
             <dt>Tuesday</dt><dd>08.00 AM – 05.00 PM</dd>
             <dt>Wednesday</dt><dd>08.00 AM – 05.00 PM</dd>
@@ -17,12 +21,12 @@ function Footer() {
           </dl>
         </div>
         <div>
-          <h1 className='font-dm-serif text-white text-[32px]'>Address</h1>
+          <h1 className={`font-dm-serif ${isLightMode ? 'text-black' : 'text-white'} text-[32px]`}>Address</h1>
           <address className="not-italic">
             <h3 className="text-primary font-semibold">
               LAS VEGAS OFFICE
             </h3>
-            <p className="text-muted">
+            <p className={`${isLightMode ? 'text-black' : 'text-muted'}`}>
               5587 S. Eastern Ave.<br />
               Suite 123 Las Vegas, Nevada 234668
             </p>
@@ -35,7 +39,7 @@ function Footer() {
           </address>
         </div>
       </div>
-      <CompanyLogo />
+      <CompanyLogo isLightMode={isLightMode} />
     </footer>
   )
 }

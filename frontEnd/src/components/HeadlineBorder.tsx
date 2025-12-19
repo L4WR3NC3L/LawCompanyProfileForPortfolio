@@ -1,17 +1,24 @@
 
-function HeadlineBorder() {
+interface HeadlineBorderProps {
+  isRightAligned?: boolean;
+  size?: "small" | "medium" | "large";
+  headlineText: string;
+  children: string;
+}
+
+function HeadlineBorder({ isRightAligned=true, size="medium", headlineText, children }: HeadlineBorderProps) {
   return (
     <div className="relative">
-      <div className="absolute border-6 right-16 top-1/2 -translate-y-1/2 h-[380px] w-[260px]"
+      <div className={`absolute border-6 ${isRightAligned ? 'right-16' : 'left-16'} top-1/2 -translate-y-1/2 ${size === 'medium' ? 'w-[260px] h-[380px]' : size === 'large' ? 'w-[300px] h-[420px]' : 'w-[220px] h-[340px]'}`}
           style={{ borderImage: "linear-gradient(90deg,#423A1F,#7C692D) 1" }}
       />
-      <div className="absolute right-[100px] top-1/2 -translate-y-1/2">
-        <div className="flex flex-col items-end">
-          <h1 className="font-dm-serif w-[670px] text-right text-white text-[64px] leading-tight">
-            Your Legal Matters Serve Serious Attention
+      <div className={`absolute ${isRightAligned ? 'right-[100px]' : 'left-[100px]'} top-1/2 -translate-y-1/2`}>
+        <div className={`flex flex-col ${isRightAligned ? 'items-end' : 'items-start'}`}>
+          <h1 className={`font-dm-serif ${size === 'medium' ? 'w-[670px]' : size === 'large' ? 'w-[800px]' : 'w-[600px]'} ${isRightAligned ? 'text-right' : 'text-left'} text-white text-[64px] leading-tight`}>
+            {headlineText}
           </h1>
-          <p className="w-[260px] text-right text-muted text-[12px]">
-            Trusted legal counsel dedicated to protecting your rights and interests.
+          <p className={`${size === 'medium' ? 'w-[260px]' : size === 'large' ? 'w-[350px]' : 'w-[220px]'} ${isRightAligned ? 'text-right' : 'text-left'} text-muted text-[12px]`}>
+            {children}
           </p>
         </div>
       </div>

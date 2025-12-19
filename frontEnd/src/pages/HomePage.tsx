@@ -1,7 +1,7 @@
 
 import NavBar from "@/components/NavBar"
 import HeadlineBorder from "@/components/HeadlineBorder"
-import ImageWrapper from "@/components/ImageWrapper"
+import Card from "@/components/Card"
 
 // Image assets
 import heroBg from "@/assets/images/HomeHeroBg.png"
@@ -19,10 +19,12 @@ function HomePage() {
     <>
       <NavBar />
       <div
-        className="min-h-screen bg-cover bg-center flex items-center justify-end pr-16"
+        className="min-h-screen bg-cover bg-center flex items-center justify-end p-16"
         style={{ backgroundImage: `url(${heroBg})` }}
       >
-        <HeadlineBorder />
+        <HeadlineBorder headlineText="Your Legal Matters Serve Serious Attention">
+          Trusted legal counsel dedicated to protecting your rights and interests.
+        </HeadlineBorder>
         <p className="text-muted absolute bottom-4 left-4">Disclaimer: This website is a fictional project created for portfolio and educational purposes only.<br/>It does not represent a real law firm and does not provide legal services.</p>
       </div>
 
@@ -49,14 +51,14 @@ function HomePage() {
           <div className="mt-32">
             <h1 className="font-dm-serif text-accent text-[56px] mb-8">Practice Areas</h1>
             <div className="flex justify-between">
-              <ImageWrapper url={pa1} alt="Criminal Classes" title="Criminal Classes" children="We offer dedicated legal representation in criminal matters, protecting client rights and ensuring fair treatment at every stage of the legal process." />
-              <ImageWrapper url={pa2} alt="Legal Advisory" title="Legal Advisory" children="We provide professional legal adviceto assist clients in understanding their rights, obligations, and legal risks, supporting informed and compliant decision-making." />
-              <ImageWrapper url={pa3} alt="Tax Planning" title="Tax Planning" children="Our tax planning services help individuals and businesses manage tax obligations efficiently through lawful strategies that support financial stability and compliance." />
+              <Card url={pa1} alt="Criminal Classes" title="Criminal Classes" children="We offer dedicated legal representation in criminal matters, protecting client rights and ensuring fair treatment at every stage of the legal process." />
+              <Card url={pa2} alt="Legal Advisory" title="Legal Advisory" children="We provide professional legal adviceto assist clients in understanding their rights, obligations, and legal risks, supporting informed and compliant decision-making." />
+              <Card url={pa3} alt="Tax Planning" title="Tax Planning" children="Our tax planning services help individuals and businesses manage tax obligations efficiently through lawful strategies that support financial stability and compliance." />
             </div>
           </div>
         </div>
       </div>
-      <Footer />
+      <Footer isLightMode={false} />
     </>
     
   )
