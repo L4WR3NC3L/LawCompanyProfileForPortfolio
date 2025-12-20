@@ -6,7 +6,9 @@ import Line from "@/components/Line"
 import ImageWrapper from "@/components/ImageWrapper"
 
 import heroBg from "@/assets/images/AboutHeroBg.png"
-import test from "@/assets/images/lawyerAndClientDark.png"
+import ceo from "@/assets/images/ceo.png"
+import partner1 from "@/assets/images/partner1.png"
+import partner2 from "@/assets/images/partner2.png"
 
 function AboutPage() {
   return (
@@ -30,9 +32,9 @@ function AboutPage() {
               <p className="font-dm-sans text-black text-center text-[14px] w-[500px] mt-4"> Our team of experienced legal professionals is dedicated to delivering reliable, ethical, and client-focused legal services. </p>
             </div>
             <div className="flex justify-evenly w-full max-w-5xl">
-              <ImageWrapper url={test} alt="Team Photo" />  
-              <ImageWrapper url={test} alt="Team Photo" /> 
-              <ImageWrapper url={test} alt="Team Photo" /> 
+              <ImageWrapper url={partner1} alt="Partner1 Photo" title="Unknown (Partner)" />  
+              <ImageWrapper url={ceo} alt="CEO Photo" title="Unknown (CEO)" /> 
+              <ImageWrapper url={partner2} alt="Partner2 Photo" title="Unknown (Partner)" /> 
             </div>
           </div>
           
