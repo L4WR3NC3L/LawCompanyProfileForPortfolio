@@ -17,7 +17,7 @@ import Footer from "@/components/Footer"
 function HomePage() {
   return (
     <>
-      <NavBar />
+      <NavBar isLightMode={false} />
       <div
         className="min-h-screen bg-cover bg-center flex items-center justify-end p-16"
         style={{ backgroundImage: `url(${heroBg})` }}
