@@ -6,8 +6,8 @@ interface FooterProps {
 
 function Footer({ isLightMode=true }: FooterProps) {
   return (
-    <footer className={`py-12 px-32 ${isLightMode ? 'bg-[#EFEFEF]' : 'bg-black'}`}>
-      <div className='grid grid-cols-2 gap-36 items-start mb-8'>
+    <footer className={`py-6 px-8 lg:py-12 lg:px-32 ${isLightMode ? 'bg-[#EFEFEF]' : 'bg-black'}`}>
+      <div className='grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-36 items-start mb-8'>
         <div>
           <h1 className={`font-dm-serif ${isLightMode ? 'text-black' : 'text-white'} text-[32px] mb-4`}>Office Opening Hours</h1>
           <dl className={`font-dm-sans text-[16px] grid grid-cols-2 gap-x-6 gap-y-2 ${isLightMode ? 'text-black' : 'text-muted'}`}>

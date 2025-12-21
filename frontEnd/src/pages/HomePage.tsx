@@ -19,38 +19,34 @@ function HomePage() {
     <>
       <NavBar isLightMode={false} />
       <div
-        className="min-h-screen bg-cover bg-center flex items-center justify-end p-16"
+        className="min-h-screen bg-cover bg-center flex items-center justify-center lg:justify-end p-16"
         style={{ backgroundImage: `url(${heroBg})` }}
       >
         <HeadlineBorder headlineText="Your Legal Matters Serve Serious Attention">
           Trusted legal counsel dedicated to protecting your rights and interests.
         </HeadlineBorder>
-        <p className="font-dm-sans text-muted absolute bottom-4 left-4">Disclaimer: This website is a fictional project created for portfolio and educational purposes only.<br/>It does not represent a real law firm and does not provide legal services.</p>
+        <p className="font-dm-sans absolute text-muted text-[12px] bottom-4 left-4">Disclaimer: This website is a fictional project created for portfolio and educational purposes only.<br/>It does not represent a real law firm and does not provide legal services.</p>
       </div>
 
-      <div className="relative">
-        <img src={homeIntroBg}
-          alt="Introduction section background"
-          className="w-full h-auto select-none pointer-events-none"
-        />
-        <div className="absolute top-0 w-full h-full p-32">
-          <div className="relative ml-16 flex items-center">
+      <div className="relative bg-cover bg-center" style={{ backgroundImage: `url(${homeIntroBg})` }}>
+        <div className="min-h-screen p-8 lg:p-32">
+          <div className="relative lg:ml-16 flex mb-16 items-center justify-center lg:justify-start">
             <img src={introHeadlineImg} alt="Introduction headline image" 
-              className="border-6 w-1/3" 
+              className="border-6 lg:border-6 w-[280px] lg:w-1/3" 
               style={{ borderImage: "linear-gradient(360deg, #423A1F, transparent) 1" }} 
             />
-            <div className="absolute left-[300px]">
-              <h1 className="font-dm-serif w-[750px] text-white text-[64px] leading-tight">
+            <div className="absolute flex flex-col items-center lg:items-start lg:left-[250px]">
+              <h1 className="border border-white font-dm-serif text-center lg:text-left w-[350px] lg:w-[750px] text-white text-[36px] lg:text-[64px] leading-tight">
                 Dedicated to Delivering the Best Legal Experience
               </h1>
-              <p className="font-dm-sans w-[550px] text-muted">
+              <p className="border border-white font-dm-sans text-center lg:text-left w-[350px] lg:w-[550px] text-[12px] text-muted">
                 We are committed to providing clear, reliable, and client-focused legal services with the highest professional standards.
               </p>
             </div>
           </div>
-          <div className="mt-32">
-            <h1 className="font-dm-serif text-accent text-[56px] mb-8">Practice Areas</h1>
-            <div className="flex justify-between">
+          <div>
+            <h1 className="font-dm-serif text-accent text-[32px] lg:text-[56px] mb-4">Practice Areas</h1>
+            <div className="flex flex-wrap justify-between gap-12 lg:gap-0">
               <Card url={pa1} alt="Criminal Classes" title="Criminal Classes" children="We offer dedicated legal representation in criminal matters, protecting client rights and ensuring fair treatment at every stage of the legal process." />
               <Card url={pa2} alt="Legal Advisory" title="Legal Advisory" children="We provide professional legal adviceto assist clients in understanding their rights, obligations, and legal risks, supporting informed and compliant decision-making." />
               <Card url={pa3} alt="Tax Planning" title="Tax Planning" children="Our tax planning services help individuals and businesses manage tax obligations efficiently through lawful strategies that support financial stability and compliance." />
