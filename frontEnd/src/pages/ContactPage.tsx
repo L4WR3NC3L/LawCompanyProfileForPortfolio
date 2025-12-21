@@ -1,8 +1,21 @@
+import { useRef } from "react"
+
 import heroBg from "@/assets/images/ContactHeroBg.png"
 import NavBar from "@/components/NavBar"
 import Footer from "@/components/Footer"
 
 function ContactPage() {
+  const contactSectionRef = useRef<HTMLDivElement | null>(null)
+
+  const handleScrollToContact = () => {
+    console.log(contactSectionRef.current)
+  if (contactSectionRef.current) {
+    contactSectionRef.current.scrollIntoView({
+      behavior: "smooth",
+    })
+  }
+}
+
   return (
     <>
       <NavBar />
@@ -15,11 +28,11 @@ function ContactPage() {
                 <h1 className="font-dm-serif text-white text-[48px]">Connect With Our Legal Team</h1>
                 <p className="font-dm-sans text-white mt-2">We welcome inquiries and are committed to responding promptly and professionally.</p>
             </div>
-            <button className="font-dm-sans text-white border border-white rounded-full px-10 py-4 mt-8">Contact us</button>
+            <button onClick={handleScrollToContact} className="font-dm-sans text-white border border-white rounded-full px-10 py-4 mt-8">Contact us</button>
         </div>
         <p className="font-dm-sans text-muted absolute bottom-4 left-4">Disclaimer: This website is a fictional project created for portfolio and educational purposes only.<br/>It does not represent a real law firm and does not provide legal services.</p>
       </div>
-      <div className="min-h-screen p-6 bg-white flex justify-center gap-32 items-center">
+      <div ref={contactSectionRef} className="min-h-screen p-6 bg-white flex justify-center gap-32 items-center">
         <form className="flex flex-col gap-6 w-full max-w-md" action="" method="post">
             <div className="flex flex-row gap-4">
                 <div className="flex flex-col flex-1">
