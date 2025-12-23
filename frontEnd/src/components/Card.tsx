@@ -8,9 +8,9 @@ interface CardProps {
 
 function Card({ url, alt, title, children }: CardProps) {
   return (
-    <div className="w-[300px] flex flex-col gap-4">
-      <div className="relative w-full h-[300px] bg-white">
-        <img src={url} alt={alt} className="w-full h-full object-cover" />
+    <div className="max-w-[300px] flex flex-col gap-2">
+      <div className="relative aspect-square w-full bg-white">
+        <img src={url} alt={alt} className="w-full h-full object-cover select-none pointer-events-none" />
         <div className="absolute inset-0 bg-black/40"></div>
       </div>
       <h2 className="font-dm-serif text-primary text-[36px] text-center">{title}</h2>

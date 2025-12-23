@@ -19,7 +19,7 @@ function HomePage() {
     <>
       <NavBar isLightMode={false} />
       <div
-        className="min-h-screen bg-cover bg-center flex items-center justify-center lg:justify-end p-16"
+        className="min-h-screen bg-cover bg-center flex items-center justify-center lg:justify-end p-6 sm:p-10 lg:p-16"
         style={{ backgroundImage: `url(${heroBg})` }}
       >
         <HeadlineBorder headlineText="Your Legal Matters Serve Serious Attention">
@@ -32,21 +32,21 @@ function HomePage() {
         <div className="min-h-screen p-8 lg:p-32">
           <div className="relative lg:ml-16 flex mb-16 items-center justify-center lg:justify-start">
             <img src={introHeadlineImg} alt="Introduction headline image" 
-              className="border-6 lg:border-6 w-[280px] lg:w-1/3" 
+              className="border-6 max-w-[280px] lg:w-1/3" 
               style={{ borderImage: "linear-gradient(360deg, #423A1F, transparent) 1" }} 
             />
-            <div className="absolute flex flex-col items-center lg:items-start lg:left-[250px]">
-              <h1 className="border border-white font-dm-serif text-center lg:text-left w-[350px] lg:w-[750px] text-white text-[36px] lg:text-[64px] leading-tight">
+            <div className="absolute lg:relative lg:-translate-x-8 flex flex-col items-center lg:items-start ">
+              <h1 className=" font-dm-serif text-center lg:text-left max-w-[350px] lg:max-w-[750px] text-white text-[36px] lg:text-[64px] leading-tight">
                 Dedicated to Delivering the Best Legal Experience
               </h1>
-              <p className="border border-white font-dm-sans text-center lg:text-left w-[350px] lg:w-[550px] text-[12px] text-muted">
+              <p className=" font-dm-sans text-center lg:text-left max-w-[350px] lg:max-w-[550px] text-[12px] text-muted">
                 We are committed to providing clear, reliable, and client-focused legal services with the highest professional standards.
               </p>
             </div>
           </div>
           <div>
             <h1 className="font-dm-serif text-accent text-[32px] lg:text-[56px] mb-4">Practice Areas</h1>
-            <div className="flex flex-wrap justify-between gap-12 lg:gap-0">
+            <div className="flex flex-wrap justify-center lg:justify-between gap-12 lg:gap-0">
               <Card url={pa1} alt="Criminal Classes" title="Criminal Classes" children="We offer dedicated legal representation in criminal matters, protecting client rights and ensuring fair treatment at every stage of the legal process." />
               <Card url={pa2} alt="Legal Advisory" title="Legal Advisory" children="We provide professional legal adviceto assist clients in understanding their rights, obligations, and legal risks, supporting informed and compliant decision-making." />
               <Card url={pa3} alt="Tax Planning" title="Tax Planning" children="Our tax planning services help individuals and businesses manage tax obligations efficiently through lawful strategies that support financial stability and compliance." />
@@ -54,6 +54,7 @@ function HomePage() {
           </div>
         </div>
       </div>
+
       <Footer isLightMode={false} />
     </>
     
