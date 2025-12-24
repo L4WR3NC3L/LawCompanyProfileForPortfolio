@@ -11,7 +11,7 @@ function ImageWrapper({ url, alt, isPotrait=true, title, children }: ImageWrappe
   return (
     <div
       className={`relative overflow-hidden group
-      ${isPotrait ? "w-[240px] h-[360px]" : "w-[300px] h-[300px]"}`}
+      ${isPotrait ? "w-full max-w-[240px] aspect-[2/3]" : "w-2/7 aspect-square"}`}
     >
       {/* Image */}
       <img src={url} alt={alt}

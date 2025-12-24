@@ -46,12 +46,12 @@ function HeadlineBorder({ isRightAligned=true, size="medium", headlineText, chil
           <h1 className={`font-dm-serif 
             ${styles.headline} 
             text-center ${alignText} 
-            text-white text-[36px] lg:text-[64px] min-w-0 leading-tight`}
+            text-white text-[36px] lg:text-[64px] leading-tight`}
           >
             {headlineText}
           </h1>
           <p className={`font-dm-sans w-full ${styles.subHeadline} 
-            text-center ${alignText} min-w-0 text-muted`}
+            text-center ${alignText} text-muted`}
           >
             {children}
           </p>
