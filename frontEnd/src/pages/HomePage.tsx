@@ -25,7 +25,7 @@ function HomePage() {
         <HeadlineBorder headlineText="Your Legal Matters Serve Serious Attention">
           Trusted legal counsel dedicated to protecting your rights and interests.
         </HeadlineBorder>
-        <p className="font-dm-sans absolute text-muted text-[12px] bottom-4 left-4">Disclaimer: This website is a fictional project created for portfolio and educational purposes only.<br/>It does not represent a real law firm and does not provide legal services.</p>
+        <p className="font-dm-sans absolute text-muted text-[12px] lg:text-[1em] bottom-4 left-4">Disclaimer: This website is a fictional project created for portfolio and educational purposes only.<br/>It does not represent a real law firm and does not provide legal services.</p>
       </div>
 
       <div className="relative bg-cover bg-center" style={{ backgroundImage: `url(${homeIntroBg})` }}>

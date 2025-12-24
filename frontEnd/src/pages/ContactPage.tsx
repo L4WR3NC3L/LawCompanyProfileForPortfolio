@@ -15,38 +15,38 @@ function ContactPage() {
     })
   }
 }
-
+ 
   return (
     <>
       <NavBar />
       <div
-        className="min-h-screen bg-cover bg-center flex items-center p-32"
+        className="min-h-screen bg-cover bg-center flex items-center p-6 sm:p-10 lg:p-32"
         style={{ backgroundImage: `url(${heroBg})` }}
       >
         <div>
             <div>
-                <h1 className="font-dm-serif text-white text-[48px]">Connect With Our Legal Team</h1>
-                <p className="font-dm-sans text-white mt-2">We welcome inquiries and are committed to responding promptly and professionally.</p>
+                <h1 className="font-dm-serif text-white text-[36px] lg:text-[64px]">Connect With Our Legal Team</h1>
+                <p className="font-dm-sans text-white text-[12px] lg:text-[1em] mt-2">We welcome inquiries and are committed to responding promptly and professionally.</p>
             </div>
             <button onClick={handleScrollToContact} className="font-dm-sans text-white border border-white rounded-full px-10 py-4 mt-8">Contact us</button>
         </div>
-        <p className="font-dm-sans text-muted absolute bottom-4 left-4">Disclaimer: This website is a fictional project created for portfolio and educational purposes only.<br/>It does not represent a real law firm and does not provide legal services.</p>
+        <p className="font-dm-sans absolute text-muted text-[12px] lg:text-[1em] bottom-4 left-4">Disclaimer: This website is a fictional project created for portfolio and educational purposes only.<br/>It does not represent a real law firm and does not provide legal services.</p>
       </div>
-      <div ref={contactSectionRef} className="min-h-screen p-6 bg-white flex justify-center gap-32 items-center">
+      <div ref={contactSectionRef} className="min-h-screen px-6 py-12 bg-white flex flex-col items-center gap-16 lg:flex-row lg:justify-center lg:gap-32 lg:items-center">
         <form className="flex flex-col gap-6 w-full max-w-md" action="" method="post">
             <div className="flex flex-row gap-4">
                 <div className="flex flex-col flex-1">
                     <label htmlFor="name" className="font-dm-sans font-bold text-sm">Your Name (required)</label>
-                    <input className="border border-gray w-full h-8 mt-2" id="name" type="text" />
+                    <input className="border border-gray w-full h-10 mt-2" id="name" type="text" />
                 </div>
                 <div className="flex flex-col flex-1">
                     <label htmlFor="email" className="font-dm-sans font-bold text-sm">Your Email (required)</label>
-                    <input className="border border-gray w-full h-8 mt-2" id="email" type="email" />
+                    <input className="border border-gray w-full h-10 mt-2" id="email" type="email" />
                 </div>
             </div>
             <div className="flex flex-col">
                 <label htmlFor="subject" className="font-dm-sans font-bold text-sm">Subject</label>
-                <input className="border border-gray h-8 mt-2" id="subject" type="text" />
+                <input className="border border-gray h-10 mt-2" id="subject" type="text" />
             </div>
             <div className="flex flex-col">
                 <label htmlFor="message" className="font-dm-sans font-bold text-sm">Your Message</label>
@@ -54,7 +54,7 @@ function ContactPage() {
             </div>
             <button className="bg-[#7C692D] font-dm-sans font-bold text-white py-2">Submit</button>
         </form>
-        <div className="w-[350px] h-[400px] border border-black">
+        <div className="w-full max-w-md aspect-square lg:aspect-[8/9] border border-black">
 
         </div>
       </div>
