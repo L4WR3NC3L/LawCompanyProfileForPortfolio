@@ -25,7 +25,7 @@ function PracticeAreasPage() {
             <p className="font-dm-sans text-muted absolute bottom-4 left-4">Disclaimer: This website is a fictional project created for portfolio and educational purposes only.<br/>It does not represent a real law firm and does not provide legal services.</p>
         </div>
         <div className="min-h-screen p-8 lg:p-16 bg-white flex justify-center items-center">
-            <div className="w-full max-w-6xl flex flex-col items-center md:flex-row lg:items-stretch md:flex-wrap md:justify-evenly gap-y-16 gap-x-8">
+            <div className="w-full max-w-6xl flex flex-col items-center md:flex-row md:flex-wrap lg:items-stretch  md:justify-evenly gap-y-16 gap-x-8">
                 <ImageWrapper url={pa1} alt="Criminal Classes" title="Criminal Classes" isPotrait={false}>
                     Strategic criminal defense focused on protecting your rights and interests.
                 </ImageWrapper>

@@ -46,11 +46,14 @@ function HomePage() {
           </div>
           <div>
             <h1 className="font-dm-serif text-accent text-[32px] lg:text-[56px] mb-4">Practice Areas</h1>
-            <div className="flex flex-wrap justify-center lg:justify-between gap-12 lg:gap-0">
-              <Card url={pa1} alt="Criminal Classes" title="Criminal Classes" children="We offer dedicated legal representation in criminal matters, protecting client rights and ensuring fair treatment at every stage of the legal process." />
-              <Card url={pa2} alt="Legal Advisory" title="Legal Advisory" children="We provide professional legal adviceto assist clients in understanding their rights, obligations, and legal risks, supporting informed and compliant decision-making." />
-              <Card url={pa3} alt="Tax Planning" title="Tax Planning" children="Our tax planning services help individuals and businesses manage tax obligations efficiently through lawful strategies that support financial stability and compliance." />
+            <div className="flex justify-center">
+              <div className="w-full max-w-5xl flex flex-col items-center gap-8 md:flex-row md:items-stretch md:justify-evenly gap-y-16 gap-x-8">
+                <Card url={pa1} alt="Criminal Classes" title="Criminal Classes" children="We offer dedicated legal representation in criminal matters, protecting client rights and ensuring fair treatment at every stage of the legal process." />
+                <Card url={pa2} alt="Legal Advisory" title="Legal Advisory" children="We provide professional legal adviceto assist clients in understanding their rights, obligations, and legal risks, supporting informed and compliant decision-making." />
+                <Card url={pa3} alt="Tax Planning" title="Tax Planning" children="Our tax planning services help individuals and businesses manage tax obligations efficiently through lawful strategies that support financial stability and compliance." />
+              </div>
             </div>
+            
           </div>
         </div>
       </div>
