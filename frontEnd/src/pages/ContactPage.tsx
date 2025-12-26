@@ -1,11 +1,21 @@
 import { useState, useRef } from "react"
-
 import heroBg from "@/assets/images/ContactHeroBg.png"
 import NavBar from "@/components/NavBar"
 import Footer from "@/components/Footer"
+import Alert from "@/components/Alert"
 
 function ContactPage() {
   const contactSectionRef = useRef<HTMLDivElement | null>(null)
+
+  const [alerts, setAlerts] = useState<{ id: number; message: string; type: "success" | "error" }[]>([])
+  const addAlert = (message: string, type: "success" | "error") => {
+    const id = Date.now()
+
+    setAlerts(prev => [...prev, { id, message, type }])
+    setTimeout(() => {
+      setAlerts(prev => prev.filter(a => a.id !== id))
+    }, 3000)
+  }
 
   const initialFormData = {
   name: "",
@@ -30,9 +40,11 @@ function ContactPage() {
       })
       if (response.ok) {
         console.log("Email sent successfully")
+        addAlert("Your message has been sent successfully!", "success")
         setFormData(initialFormData)
       } else {
         console.error("Failed to send email")
+        addAlert("Failed to send your message. Please try again later.", "error")
       }
     } catch (error) {
       console.error("Error sending email:", error)
@@ -47,9 +59,17 @@ function ContactPage() {
       })
     }
   }
- 
+  
+  
   return (
     <>
+      <div className="fixed w-full z-50 flex flex-col-reverse items-center">
+        {
+          alerts.map((alert) => (
+            <Alert key={alert.id} message={alert.message} type={alert.type} />
+          ))
+        }
+      </div>
       <NavBar />
       <div
         className="min-h-screen bg-cover bg-center flex items-center p-6 sm:p-10 lg:p-32"
