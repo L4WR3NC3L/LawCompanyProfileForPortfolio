@@ -1,4 +1,4 @@
-import { useRef } from "react"
+import { useState, useRef } from "react"
 
 import heroBg from "@/assets/images/ContactHeroBg.png"
 import NavBar from "@/components/NavBar"
@@ -7,14 +7,46 @@ import Footer from "@/components/Footer"
 function ContactPage() {
   const contactSectionRef = useRef<HTMLDivElement | null>(null)
 
+  const initialFormData = {
+  name: "",
+  email: "",
+  subject: "",
+  message: "",
+  }
+  const [formData, setFormData] = useState(initialFormData)
+
+  const sendEmail = async () => {
+    try {
+      const response = await fetch("http://localhost:5432/send-email", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: formData.email,
+          subject: `${formData.name}: ${formData.subject}`,
+          message: formData.message,
+        }),
+      })
+      if (response.ok) {
+        console.log("Email sent successfully")
+        setFormData(initialFormData)
+      } else {
+        console.error("Failed to send email")
+      }
+    } catch (error) {
+      console.error("Error sending email:", error)
+    }
+  }
+
   const handleScrollToContact = () => {
     console.log(contactSectionRef.current)
-  if (contactSectionRef.current) {
-    contactSectionRef.current.scrollIntoView({
-      behavior: "smooth",
-    })
+    if (contactSectionRef.current) {
+      contactSectionRef.current.scrollIntoView({
+        behavior: "smooth",
+      })
+    }
   }
-}
  
   return (
     <>
@@ -33,26 +65,26 @@ function ContactPage() {
         <p className="font-dm-sans absolute text-muted text-[12px] lg:text-[1em] bottom-4 left-4">Disclaimer: This website is a fictional project created for portfolio and educational purposes only.<br/>It does not represent a real law firm and does not provide legal services.</p>
       </div>
       <div ref={contactSectionRef} className="min-h-screen px-6 py-12 bg-white flex flex-col items-center gap-16 lg:flex-row lg:justify-center lg:gap-32 lg:items-center">
-        <form className="flex flex-col gap-6 w-full max-w-md" action="" method="post">
+        <form className="flex flex-col gap-6 w-full max-w-md" onSubmit={(e) => { e.preventDefault(); sendEmail(); }} method="post">
             <div className="flex flex-row gap-4">
                 <div className="flex flex-col flex-1">
                     <label htmlFor="name" className="font-dm-sans font-bold text-sm">Your Name (required)</label>
-                    <input className="border border-gray w-full h-10 mt-2" id="name" type="text" />
+                    <input className="border border-gray w-full h-10 p-2 mt-2" id="name" type="text" autoComplete="off" value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} />
                 </div>
                 <div className="flex flex-col flex-1">
                     <label htmlFor="email" className="font-dm-sans font-bold text-sm">Your Email (required)</label>
-                    <input className="border border-gray w-full h-10 mt-2" id="email" type="email" />
+                    <input className="border border-gray w-full h-10 p-2 mt-2" id="email" type="email" autoComplete="off" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} />
                 </div>
             </div>
             <div className="flex flex-col">
                 <label htmlFor="subject" className="font-dm-sans font-bold text-sm">Subject</label>
-                <input className="border border-gray h-10 mt-2" id="subject" type="text" />
+                <input className="border border-gray h-10 p-2 mt-2" id="subject" type="text" autoComplete="off" value={formData.subject} onChange={(e) => setFormData({...formData, subject: e.target.value})} />
             </div>
             <div className="flex flex-col">
                 <label htmlFor="message" className="font-dm-sans font-bold text-sm">Your Message</label>
-                <textarea className="border border-gray mt-2" id="message" rows={8}></textarea>
+                <textarea className="border border-gray p-2 mt-2" id="message" rows={8} autoComplete="off" value={formData.message} onChange={(e) => setFormData({...formData, message: e.target.value})}></textarea>
             </div>
-            <button className="bg-[#7C692D] font-dm-sans font-bold text-white py-2">Submit</button>
+            <button type="submit" className="bg-[#7C692D] font-dm-sans font-bold text-white py-2">Submit</button>
         </form>
         <div className="w-full max-w-md aspect-square lg:aspect-[8/9] border border-black">
 
