@@ -3,9 +3,11 @@ import heroBg from "@/assets/images/ContactHeroBg.png"
 import NavBar from "@/components/NavBar"
 import Footer from "@/components/Footer"
 import Alert from "@/components/Alert"
+import FullPageLoader from "@/components/FullPageLoader"
 
 function ContactPage() {
   const contactSectionRef = useRef<HTMLDivElement | null>(null)
+  const [isLoading, setIsLoading] = useState(false)
 
   const [alerts, setAlerts] = useState<{ id: number; message: string; type: "success" | "error" }[]>([])
   const addAlert = (message: string, type: "success" | "error") => {
@@ -25,7 +27,9 @@ function ContactPage() {
   }
   const [formData, setFormData] = useState(initialFormData)
 
-  const sendEmail = async () => {
+    const sendEmail = async () => {
+    setIsLoading(true)
+
     try {
       const response = await fetch("http://localhost:5432/send-email", {
         method: "POST",
@@ -38,16 +42,19 @@ function ContactPage() {
           message: formData.message,
         }),
       })
-      if (response.ok) {
-        console.log("Email sent successfully")
-        addAlert("Your message has been sent successfully!", "success")
-        setFormData(initialFormData)
-      } else {
-        console.error("Failed to send email")
-        addAlert("Failed to send your message. Please try again later.", "error")
+
+      if (!response.ok) {
+        throw new Error("Failed to send email")
       }
+
+      addAlert("Your message has been sent successfully!", "success")
+      setFormData(initialFormData)
+
     } catch (error) {
       console.error("Error sending email:", error)
+      addAlert("Failed to send your message. Please try again later.", "error")
+    } finally {
+      setIsLoading(false)
     }
   }
 
@@ -63,6 +70,7 @@ function ContactPage() {
   
   return (
     <>
+    {isLoading && <FullPageLoader />}
       <div className="fixed w-full z-50 flex flex-col-reverse items-center">
         {
           alerts.map((alert) => (
@@ -77,8 +85,8 @@ function ContactPage() {
       >
         <div>
             <div>
-                <h1 className="font-dm-serif text-white text-[36px] lg:text-[64px]">Connect With Our Legal Team</h1>
-                <p className="font-dm-sans text-white text-[12px] lg:text-[1em] mt-2">We welcome inquiries and are committed to responding promptly and professionally.</p>
+              <h1 className="font-dm-serif text-white text-[36px] lg:text-[64px]">Connect With Our Legal Team</h1>
+              <p className="font-dm-sans text-white text-[12px] lg:text-[1em] mt-2">We welcome inquiries and are committed to responding promptly and professionally.</p>
             </div>
             <button onClick={handleScrollToContact} className="font-dm-sans text-white border border-white rounded-full px-10 py-4 mt-8">Contact us</button>
         </div>
