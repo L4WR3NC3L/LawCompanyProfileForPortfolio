@@ -7,7 +7,7 @@ import Reveal from "@/components/Reveal"
 
 // Image assets
 import heroBg from "@/assets/images/AboutHeroBg.png"
-import ceo from "@/assets/images/ceo.png"
+import ceo from "@/assets/images/CEO.png"
 import partner1 from "@/assets/images/partner1.png"
 import partner2 from "@/assets/images/partner2.png"
 
